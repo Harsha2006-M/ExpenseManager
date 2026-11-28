@@ -1,0 +1,2 @@
+Food,150
+Travel,100
