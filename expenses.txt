@@ -1,2 +1,2 @@
-Food,150
-Travel,100
+Travel,100.0
+shopping,500.0
