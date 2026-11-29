@@ -28,14 +28,15 @@ while True:
     print("2. View Expenses")
     print("3. Calculate Total")
     print("4. Delete Expense")
-    print("5. Exit")
+    print("5. Category-wise Expense Summary")
+    print("6. Exit")
 
     choice = input("Enter your choice: ")
 
     # Add Expense
     if choice == "1":
 
-        category = input("Enter category: ")
+        category = input("Enter category: ").strip()
 
         try:
             amount = float(input("Enter amount: "))
@@ -43,6 +44,9 @@ while True:
             if amount <= 0:
                 print("Invalid amount!")
                 print("Please enter a positive amount.")
+
+            elif category == "":
+                print("Category cannot be empty!")
 
             else:
                 expense = {
@@ -69,7 +73,8 @@ while True:
         else:
             print("\nYOUR EXPENSES")
 
-            for expense in expenses:
+            for i, expense in enumerate(expenses):
+                print("\nExpense Number:", i + 1)
                 print("Category:", expense["category"])
                 print("Amount: Rs.", expense["amount"])
                 print("-------------------")
@@ -80,7 +85,7 @@ while True:
         total = 0
 
         for expense in expenses:
-            total = total + expense["amount"]
+            total += expense["amount"]
 
         print("Total Expense: Rs.", total)
 
@@ -98,6 +103,7 @@ while True:
                 delete_choice = int(input("Enter expense number to delete: "))
 
                 if 1 <= delete_choice <= len(expenses):
+
                     deleted = expenses.pop(delete_choice - 1)
 
                     with open("expenses.txt", "w") as file:
@@ -114,11 +120,38 @@ while True:
             except ValueError:
                 print("Please enter a valid number!")
 
-    # Exit
+    # Category-wise Expense Summary
     elif choice == "5":
+
+        if len(expenses) == 0:
+            print("No expenses found!")
+
+        else:
+            category_total = {}
+
+            for expense in expenses:
+
+                category = expense["category"].strip().lower()
+                amount = expense["amount"]
+
+                if category in category_total:
+                    category_total[category] += amount
+
+                else:
+                    category_total[category] = amount
+
+            print("\n================================")
+            print("   CATEGORY-WISE EXPENSE SUMMARY")
+            print("================================")
+
+            for category, total in category_total.items():
+                print(category.title(), ": Rs.", total)
+
+    # Exit
+    elif choice == "6":
 
         print("Thank you for using Expense Tracker!")
         break
 
     else:
-        print("Invalid choice! Please select 1 to 5.")
+        print("Invalid choice! Please select 1 to 6.")
